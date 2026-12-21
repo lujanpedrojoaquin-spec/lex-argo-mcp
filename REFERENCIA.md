@@ -4,9 +4,11 @@
 
 El servidor público recibe solicitudes JSON-RPC 2.0 por `POST https://lexargo.com.ar/mcp` mediante Streamable HTTP. Devuelve JSON sin abrir un flujo SSE. Esta guía usa la versión de protocolo `2025-06-18` y reproduce los [ejemplos públicos](https://lexargo.com.ar/conector-ia.txt).
 
+El [manifiesto MCP](server.json) describe la conexión remota sin credenciales. Este acceso de solo lectura sirve para buscar fallos y normas. No abre una sesión en la [plataforma completa](https://lexargo.com.ar/prueba).
+
 ## Inicio
 
-Usá una terminal compatible con `sh` y curl 7.76.0 o posterior. Ejecutá el primer bloque completo y mantené la terminal abierta para que la función `mcp` siga disponible. Cada llamada imprime el código HTTP al final.
+Para verificar la conexión, podés usar estos ejemplos sin enviar datos personales. Usá una terminal compatible con `sh` y curl 7.76.0 o posterior. Ejecutá el primer bloque completo y mantené la terminal abierta para que la función `mcp` siga disponible. Cada llamada imprime el código HTTP al final.
 
 ```sh
 mcp() {
@@ -63,16 +65,6 @@ mcp '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"buscar_norm
 | `limite` | De 1 a 10 por base. Por defecto, 5. Los digestos devuelven hasta 6 fichas. |
 
 Recorré `result.structuredContent.bases[].resultados[]`. Leé `avisos` y abrí `enlace_oficial` para verificar el texto de la norma aplicable en la fecha que corresponda. La cobertura de los digestos se limita a Nación y Mendoza.
-
-## Cobertura
-
-`estadisticas_corpus` devuelve cifras de cobertura. El argumento opcional `jurisdiccion` permite pedir también las fuentes de una jurisdicción.
-
-```sh
-mcp '{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"estadisticas_corpus","arguments":{"jurisdiccion":"Mendoza"}}}'
-```
-
-En `result.structuredContent`, consultá `actualizado`, `por_jurisdiccion`, `por_categoria` y, al pedir una jurisdicción, `fuentes[].enlace`. Para los totales generales usá `"arguments":{}`. Una cifra nula puede corresponder a una consulta en vivo. Indicá la fecha de actualización al citar cifras.
 
 ## Diagnóstico
 

@@ -1,67 +1,54 @@
-# LEX ARGO · Conector MCP para jurisprudencia y normativa argentina
+# LEX ARGO · Conector MCP de jurisprudencia y normativa argentina
 
-[Guía oficial](https://lexargo.com.ar/conector-ia) · [Referencia técnica y ejemplos](REFERENCIA.md) · [English](README.en.md)
+[English](README.en.md) · [Referencia técnica](REFERENCIA.md) · [Configuración MCP](server.json) · [Guía oficial](https://lexargo.com.ar/conector-ia)
 
-**LEX ARGO** ofrece un servidor remoto de [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) para buscar fallos y normas de Argentina, consultar la cobertura por jurisdicción y localizar la fuente oficial de cada documento. Funciona en modo de solo lectura con clientes compatibles, entre ellos ChatGPT y Claude.
+Buscá fallos y normas de Argentina desde Claude, ChatGPT u otro cliente compatible con [Model Context Protocol](https://modelcontextprotocol.io/). El conector es público y de solo lectura. No requiere una cuenta de LEX ARGO, una clave de API ni instalación local.
 
-## Conexión rápida
+**El conector no da acceso a la plataforma LEX ARGO.** No inicia sesión, abre expedientes privados ni permite modificar datos. Para usar la plataforma completa, [probá LEX ARGO](https://lexargo.com.ar/prueba).
 
-Copiá esta dirección en la configuración de servidores MCP remotos de tu asistente.
+## Dirección de conexión
 
 ```text
 https://lexargo.com.ar/mcp
 ```
 
-| Configuración | Valor |
+| Campo | Valor |
 | --- | --- |
 | Nombre | LEX ARGO |
 | Transporte | Streamable HTTP |
-| Autenticación | Ninguna. Sin cuenta de LEX ARGO ni clave de API |
-| Permisos | Solo lectura de fuentes públicas |
-| Instalación local | No requiere descargar ni ejecutar un servidor |
+| Autenticación | Ninguna |
 
-En **ChatGPT**, abrí Configuración y buscá Aplicaciones o Conectores. Agregá un conector personalizado con la dirección anterior y elegí «Sin autenticación». Si tu cuenta lo requiere, habilitá el modo para desarrolladores.
+## Cómo conectarlo
 
-En **Claude**, abrí Configuración → Conectores y agregá un conector personalizado. Pegá la dirección y dejá vacíos los campos de OAuth.
+### Claude
 
-Guardá el conector y seleccionalo en la conversación. La disponibilidad depende del cliente, el plan y los permisos de tu organización. Si querés probarlo desde una terminal, seguí la [secuencia de seis mensajes con curl](REFERENCIA.md).
+1. Abrí **Configuración → Conectores** y elegí **Agregar conector personalizado**.
+2. Ingresá **LEX ARGO** y pegá la dirección de conexión. Dejá vacíos los campos de OAuth.
+3. Guardá el conector y activalo desde el menú de conectores de una conversación nueva.
 
-## Qué podés consultar
+### ChatGPT
 
-| Herramienta | Cobertura | Qué comprobar |
-| --- | --- | --- |
-| [`buscar_jurisprudencia`](REFERENCIA.md#fallos) | Resoluciones anonimizadas de Mendoza y fichas y sumarios de la Corte Suprema de Justicia de la Nación. En otras provincias y CABA, búsqueda en vivo según disponibilidad. | Tribunal, fecha, identificador, pasaje y enlace oficial. |
-| [`buscar_normativa`](REFERENCIA.md#normas) | Digestos nacionales y de Mendoza, Boletín Oficial de Mendoza y fichas de normativa administrativa nacional de Infoleg. | Jurisdicción, número y texto vigente a la fecha del caso. |
-| [`estadisticas_corpus`](REFERENCIA.md#cobertura) | Cantidades por jurisdicción y categoría, fecha de actualización y fuentes de la jurisdicción solicitada. | Fecha de corte y alcance de los datos. |
+1. En la versión web, abrí **Configuración → Aplicaciones**. Si tu cuenta lo requiere, habilitá **Modo desarrollador** en la configuración avanzada de aplicaciones.
+2. Elegí **Crear aplicación** o **Agregar conector**. Ingresá **LEX ARGO**, pegá la dirección y elegí **Sin autenticación**.
+3. Revisá la dirección, guardá la configuración y seleccioná **LEX ARGO** desde el menú **+** de un chat nuevo.
 
-Para buscar sin un cliente MCP también podés abrir [Jurisprudencia](https://lexargo.com.ar/jurisprudencia) o [Digestos](https://lexargo.com.ar/digestos).
+Los nombres de los menús y la disponibilidad de conectores personalizados dependen del asistente, tu plan y los permisos de tu organización.
 
-## Tres preguntas para empezar
+## Qué podés buscar
 
-**Fallos de Mendoza**
+| Búsqueda | Ejemplo de consulta |
+| --- | --- |
+| [Fallos](REFERENCIA.md#fallos) · `buscar_jurisprudencia` | Usá LEX ARGO para buscar tres fallos de Mendoza sobre daño moral. Indicá el tribunal, la fecha y el enlace oficial de cada fallo. |
+| [Normas](REFERENCIA.md#normas) · `buscar_normativa` | Buscá la Ley 24.240 de Defensa del Consumidor con LEX ARGO. Mostrá la fuente oficial e indicá qué versión del texto encontraste. |
 
-> Usá LEX ARGO para buscar tres fallos de Mendoza sobre daño moral. Indicá el tribunal, la fecha y el enlace oficial de cada resultado. Señalá los datos que falten.
+La cobertura incluye jurisprudencia de Mendoza, fichas y sumarios de la Corte Suprema de Justicia de la Nación y consultas en otras jurisdicciones según disponibilidad. Para normativa, se consultan fuentes nacionales y de Mendoza.
 
-**Normativa nacional**
+**Antes de citar**, abrí el documento oficial. Verificá el tribunal, la fecha y el pasaje del fallo o la vigencia de la norma para tu caso. Si falta el enlace, pedí al asistente que marque la fuente como pendiente de verificación. Una búsqueda sin resultados no demuestra que el documento no exista.
 
-> Buscá con LEX ARGO la Ley 24.240 de defensa del consumidor. Mostrá el enlace oficial y explicá qué falta verificar para establecer la versión aplicable a una fecha determinada.
+## Privacidad y licencia
 
-**Cobertura de una jurisdicción**
+Usá términos jurídicos generales. Evitá nombres, DNI, claves, documentos reservados y datos de clientes. Las búsquedas en vivo pueden enviar términos a un sitio judicial o a SAIJ. Revisá también la política de datos de tu asistente.
 
-> Consultá las estadísticas de LEX ARGO para Mendoza. Indicá la fecha de actualización y las fuentes disponibles. Separá los totales de los datos que se consultan en vivo.
+La [licencia MIT](LICENSE) cubre la documentación y la configuración publicadas en este repositorio. El servicio remoto y las fuentes consultadas conservan sus propias condiciones.
 
-## Cómo verificar y citar
-
-Abrí el documento oficial antes de usar una cita. Un sumario puede omitir partes relevantes de la decisión. Si el enlace falta o no abre, dejá constancia de que la verificación está pendiente. Una lista vacía tampoco demuestra que el documento no exista.
-
-Para documentar cómo encontraste un material, podés añadir una nota junto a la cita de la fuente original.
-
-> Consulta realizada con el [conector MCP de LEX ARGO](https://lexargo.com.ar/conector-ia) el [fecha], mediante [herramienta], en [jurisdicción].
-
-## Privacidad
-
-Usá términos jurídicos generales. Omití nombres, DNI, claves, documentos reservados y datos de expedientes privados. Las búsquedas provinciales en vivo pueden enviar los términos al sitio judicial correspondiente o a SAIJ. Revisá también la política de datos de tu asistente.
-
-Este repositorio contiene documentación de uso. El conector ofrece información jurídica de fuentes públicas y requiere revisión profesional.
-
-[Referencia en texto plano](https://lexargo.com.ar/conector-ia.txt) · [Privacidad](https://lexargo.com.ar/privacidad) · [Términos](https://lexargo.com.ar/terminos) · [Contacto](mailto:contacto@lexargo.com.ar)
+[Privacidad](https://lexargo.com.ar/privacidad) · [Términos](https://lexargo.com.ar/terminos) · [Referencia en texto plano](https://lexargo.com.ar/conector-ia.txt)

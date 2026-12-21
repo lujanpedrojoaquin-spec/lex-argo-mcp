@@ -1,35 +1,54 @@
-# LEX ARGO · MCP server for Argentine case law and legislation
+# LEX ARGO · MCP connector for Argentine case law and legislation
 
-[Español](README.md) · [Official guide](https://lexargo.com.ar/conector-ia) · [Technical reference and curl examples](REFERENCIA.md)
+[Español](README.md) · [Technical reference in Spanish](REFERENCIA.md) · [MCP configuration](server.json) · [Official guide](https://lexargo.com.ar/conector-ia)
 
-LEX ARGO provides a public, read-only [Model Context Protocol](https://modelcontextprotocol.io/) server for searching Argentine court decisions and legislation. It also reports the coverage and update date of its legal collections.
+Search Argentine court decisions and legislation from Claude, ChatGPT or another [Model Context Protocol](https://modelcontextprotocol.io/) client. This public, read-only connector requires no LEX ARGO account, API key or local installation.
 
-## Connect
+**The connector does not grant access to the LEX ARGO platform.** It cannot sign you in, open private case files or modify records. To use the full platform, [try LEX ARGO](https://lexargo.com.ar/prueba).
 
-Add a remote MCP server named **LEX ARGO** to a compatible client such as ChatGPT or Claude. Use Streamable HTTP and select **no authentication**. The server requires neither a LEX ARGO account nor an API key. Your client or organization may restrict remote connectors.
+## Connection URL
 
 ```text
 https://lexargo.com.ar/mcp
 ```
 
-After enabling the connector, try a question that contains no personal or confidential data.
+| Setting | Value |
+| --- | --- |
+| Name | LEX ARGO |
+| Transport | Streamable HTTP |
+| Authentication | None |
 
-> Use LEX ARGO to find up to three decisions from Mendoza on “daño moral”. List each court, decision date and official link. Flag missing information.
+## Connect your assistant
 
-## Public tools
+### Claude
 
-| Tool | Scope | Verification |
-| --- | --- | --- |
-| [`buscar_jurisprudencia`](REFERENCIA.md#fallos) | Anonymized decisions from Mendoza and summaries and records from the Argentine Supreme Court. Live searches in other provinces and Buenos Aires City depend on source availability. | Open `resultados[].enlace_oficial` and check the original decision. |
-| [`buscar_normativa`](REFERENCIA.md#normas) | National and Mendoza legal digests, the Mendoza Official Gazette and national administrative records from Infoleg. | Read `bases[].resultados[].enlace_oficial` and verify the version applicable on the relevant date. |
-| [`estadisticas_corpus`](REFERENCIA.md#cobertura) | Coverage by jurisdiction and category. Specify a jurisdiction to retrieve its sources. | Check `actualizado` and `fuentes[].enlace` before citing figures. |
+1. Open **Settings → Connectors** and choose **Add custom connector**.
+2. Enter **LEX ARGO** and paste the connection URL. Leave OAuth fields blank.
+3. Save the connector and enable it from the connectors menu in a new conversation.
 
-These fields are relative to `result.structuredContent`. The [technical reference](REFERENCIA.md) includes the initialization sequence, tool discovery and a request for each tool. The server expects JSON-RPC 2.0 over HTTP POST. Opening the endpoint in a browser sends GET and returns HTTP 405.
+### ChatGPT
 
-## Responsible use
+1. On the web, open **Settings → Apps**. If your account requires it, enable **Developer mode** in the advanced settings for apps.
+2. Choose **Create app** or **Add connector**. Enter **LEX ARGO**, paste the connection URL and select **No authentication**.
+3. Check the URL, save the configuration and select **LEX ARGO** from the **+** menu in a new chat.
 
-Check every legal citation against the primary source. A missing result does not establish that a decision or law does not exist. If you used this tool, you can identify the [LEX ARGO MCP connector](https://lexargo.com.ar/conector-ia), tool name, jurisdiction and search date in a separate research note.
+Menu labels and access to custom connectors vary by client, plan and organization policy.
 
-Live provincial searches may forward terms to a court website or SAIJ. Keep personal information, credentials and confidential records out of queries. Legal research requires professional review.
+## What you can search
 
-[Plain-text reference](https://lexargo.com.ar/conector-ia.txt) · [Privacy](https://lexargo.com.ar/privacidad) · [Terms](https://lexargo.com.ar/terminos) · [Contact](mailto:contacto@lexargo.com.ar)
+| Search | Example question |
+| --- | --- |
+| [Court decisions](REFERENCIA.md#fallos) · `buscar_jurisprudencia` | Use LEX ARGO to find three Mendoza decisions on “daño moral”. Give the court, date and official link for each decision. |
+| [Legislation](REFERENCIA.md#normas) · `buscar_normativa` | Use LEX ARGO to find Argentina’s Consumer Protection Law 24,240. Show the official source and identify the version of the law you found. |
+
+Case law coverage includes Mendoza, records and summaries from the Argentine Supreme Court, and other jurisdictions when live sources are available. Legislative sources cover national law and Mendoza.
+
+**Before citing a result**, open the official document. Check the court, date and quoted passage, or verify which version of the law applied on the relevant date. Flag any missing source links. An empty result does not establish that a document does not exist.
+
+## Privacy and license
+
+Use general legal terms. Keep names, personal identifiers, credentials, client information and confidential documents out of queries. Live searches may send search terms to a court website or SAIJ. Check your assistant’s data policy as well.
+
+The [MIT license](LICENSE) covers the documentation and configuration published in this repository. The remote service and the original sources retain their own terms.
+
+[Privacy](https://lexargo.com.ar/privacidad) · [Terms](https://lexargo.com.ar/terminos) · [Plain-text reference](https://lexargo.com.ar/conector-ia.txt)
