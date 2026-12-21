@@ -27,7 +27,7 @@ mcp '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
 | --- | --- |
 | `initialize` | HTTP 200. Verificá que `result.serverInfo.name` sea `lex-argo` y `result.protocolVersion` sea `2025-06-18`. |
 | `notifications/initialized` | HTTP 202 con el cuerpo vacío. |
-| `tools/list` | HTTP 200. Leé `result.tools` y el esquema de entrada `inputSchema` de cada herramienta. |
+| `tools/list` | HTTP 200. `result.tools` contiene solo `buscar_jurisprudencia` y `buscar_normativa`. Leé el `inputSchema` de cada una. |
 
 Si desarrollás tu propio cliente, usá la versión negociada en el encabezado `MCP-Protocol-Version` de las solicitudes siguientes. Antes de procesar datos, comprobá si la respuesta contiene `error` o si `result.isError` es verdadero.
 
@@ -70,6 +70,7 @@ Recorré `result.structuredContent.bases[].resultados[]`. Leé `avisos` y abrí 
 
 | Señal | Qué hacer |
 | --- | --- |
+| Error JSON-RPC `-32602` por herramienta desconocida | Volvé a consultar `tools/list` y elegí una de las dos búsquedas. |
 | HTTP 200 con `error` | Revisá `error.code` y `error.message` de JSON-RPC. |
 | HTTP 200 con `result.isError` verdadero | Leé `result.content[0].text` y revisá los argumentos. |
 | HTTP 400 o 415 | Verificá el JSON, la versión y el tipo de contenido `application/json`. |

@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.lujanpedrojoaquin-spec/lex-argo-mcp",
   "title": "LEX ARGO",
-  "description": "Buscá jurisprudencia y normativa argentina en fuentes públicas. Solo lectura, sin clave.",
-  "version": "1.0.0",
+  "description": "Dos herramientas para consultar jurisprudencia y normativa argentina. Solo lectura, sin clave.",
+  "version": "2.0.0",
   "websiteUrl": "https://lexargo.com.ar/conector-ia",
   "repository": {
     "url": "https://github.com/lujanpedrojoaquin-spec/lex-argo-mcp",

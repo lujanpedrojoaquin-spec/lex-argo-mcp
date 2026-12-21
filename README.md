@@ -36,6 +36,8 @@ Los nombres de los menús y la disponibilidad de conectores personalizados depen
 
 ## Qué podés buscar
 
+El conector ofrece únicamente dos herramientas de solo lectura. Podés comprobar sus nombres y parámetros con `tools/list`.
+
 | Búsqueda | Ejemplo de consulta |
 | --- | --- |
 | [Fallos](REFERENCIA.md#fallos) · `buscar_jurisprudencia` | Usá LEX ARGO para buscar tres fallos de Mendoza sobre daño moral. Indicá el tribunal, la fecha y el enlace oficial de cada fallo. |
