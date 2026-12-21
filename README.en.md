@@ -36,6 +36,8 @@ Menu labels and access to custom connectors vary by client, plan and organizatio
 
 ## What you can search
 
+The connector offers exactly two read-only tools. Use `tools/list` to check their names and parameters.
+
 | Search | Example question |
 | --- | --- |
 | [Court decisions](REFERENCIA.md#fallos) · `buscar_jurisprudencia` | Use LEX ARGO to find three Mendoza decisions on “daño moral”. Give the court, date and official link for each decision. |
